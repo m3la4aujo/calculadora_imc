@@ -4,7 +4,6 @@ void main() => runApp(
       MaterialApp(
         home: Home(),
         debugShowCheckedModeBanner: false,
-        
       ),
     );
 
@@ -18,7 +17,7 @@ class _HomeState extends State<Home> {
 
   TextEditingController _weightController = TextEditingController();
   TextEditingController _heightController = TextEditingController();
-  String _result;
+  String _result = 'Informe seus dados';
 
   @override
   void initState() {
@@ -37,10 +36,13 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: buildAppBar(),
-        backgroundColor: Colors.white,
-        body: SingleChildScrollView(
-            padding: EdgeInsets.all(20.0), child: buildForm()));
+      appBar: buildAppBar(),
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(20.0),
+        child: buildForm(),
+      ),
+    );
   }
 
   AppBar buildAppBar() {
@@ -65,13 +67,15 @@ class _HomeState extends State<Home> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           buildTextFormField(
-              label: "Peso (kg)",
-              error: "Insira seu peso!",
-              controller: _weightController),
+            label: "Peso (kg)",
+            error: "Insira seu peso!",
+            controller: _weightController,
+          ),
           buildTextFormField(
-              label: "Altura (cm)",
-              error: "Insira uma altura!",
-              controller: _heightController),
+            label: "Altura (cm)",
+            error: "Insira uma altura!",
+            controller: _heightController,
+          ),
           buildTextResult(),
           buildCalculateButton(),
         ],
@@ -104,9 +108,9 @@ class _HomeState extends State<Home> {
   Widget buildCalculateButton() {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 36.0),
-      child: RaisedButton(
+      child: ElevatedButton(
         onPressed: () {
-          if (_formKey.currentState.validate()) {
+          if (_formKey.currentState!.validate()) {
             calculateImc();
           }
         },
@@ -125,14 +129,17 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget buildTextFormField(
-      {TextEditingController controller, String error, String label}) {
+  Widget buildTextFormField({
+    required TextEditingController controller,
+    required String error,
+    required String label,
+  }) {
     return TextFormField(
       keyboardType: TextInputType.number,
       decoration: InputDecoration(labelText: label),
       controller: controller,
       validator: (text) {
-        return text.isEmpty ? error : null;
+        return (text == null || text.isEmpty) ? error : null;
       },
     );
   }
